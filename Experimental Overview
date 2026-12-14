@@ -1,0 +1,67 @@
+Project description
+
+The Ultrasonic Object Detector is an Arduino-based distance measurement and proximity alert system.
+It uses an HC-SR04 ultrasonic sensor to measure the distance between the sensor and a nearby object.
+
+The measured distance is displayed on an LCD. When an object comes within the configured 20 cm alert threshold, the buzzer and onboard LED are activated.
+
+Objective
+
+To measure the distance of nearby objects using ultrasonic waves and generate an alert when an object approaches a predefined distance.
+
+Components used in the experiment and Component	Purpose
+Arduino UNO R4 Minima	Main controller
+HC-SR04 ultrasonic sensor	Distance measurement
+Active buzzer	Audible alert
+16×2 LCD with I2C adapter	Distance display
+Breadboard	Circuit assembly
+Jumper wires	Electrical connections
+USB Type-C cable	Programming and power
+
+Working principle
+
+The HC-SR04 sensor works using the ultrasonic echo principle.
+1. Arduino sends a short trigger pulse to the TRIG pin.
+2. The sensor transmits an ultrasonic sound wave.
+3. The sound wave travels towards an object.
+4. The wave reflects from the object and returns to the sensor.
+5. The ECHO signal remains active for the time taken by the sound wave to travel to the object and return.
+6. Arduino measures this time and calculates the distance.
+
+
+The division by 2 accounts for the outgoing and returning journey of the sound wave.
+
+Alert logic
+- Distance less than or equal to 20 cm: onboard LED ON and buzzer ON.
+- Distance greater than 20 cm: onboard LED OFF and buzzer OFF.
+The program can take up to three measurements and use the first valid reading to improve measurement reliability.
+
+Experimental procedure
+1. Connect the HC-SR04 sensor to the Arduino.
+2. Connect the 16×2 I2C LCD.
+3. Connect the active buzzer.
+4. Connect the Arduino to the computer.
+5. Install the hd44780 LCD library if required.
+6. Open the project code in Arduino IDE.
+7. Select Arduino UNO R4 Minima and the correct COM port.
+8. Upload the program.
+9. Place an object at different distances from the ultrasonic sensor.
+10. Observe the measured distance and alert response.
+Expected experimental observations
+Object position	Expected output
+Farther than approximately 90–100 cm	LCD may display No Object Detected
+Approximately 50 cm	Distance displayed; no alert
+Below 20 cm	Buzzer ON and onboard LED ON
+
+Applications
+- Parking assistance systems.
+- Obstacle detection.
+- Robotics.
+- Proximity sensing.
+- Distance measurement systems.
+- Safety monitoring applications.
+Conclusion
+
+The Ultrasonic Object Detector demonstrates how ultrasonic waves can be used for distance measurement and object detection.
+The experiment provides practical experience in sensor interfacing, echo-time measurement, distance calculation and threshold-based alert generation. 
+It also introduces an important sensing technique used in robotics and automated safety systems.
